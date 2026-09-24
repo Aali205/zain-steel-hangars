@@ -4,3 +4,4 @@ data/db.json.tmp
 uploads/
 data/.admin-password
 dist/
+data/.counter-admin-keys
