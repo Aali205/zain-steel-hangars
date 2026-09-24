@@ -1,0 +1,170 @@
+{
+  "settings": {
+    "phone": "+974 4444 7777",
+    "whatsapp": "97444447777",
+    "email": "sales@zainsteel.com",
+    "address_en": "Industrial Area, Street 45, Doha, Qatar",
+    "address_ar": "المنطقة الصناعية، شارع 45، الدوحة، قطر",
+    "hours_en": "Sunday – Thursday, 8:00 AM – 5:00 PM",
+    "hours_ar": "الأحد – الخميس، 8:00 صباحاً – 5:00 مساءً",
+    "mapQuery": "Industrial Area, Doha, Qatar",
+    "linkedin": "",
+    "facebook": "",
+    "instagram": "",
+    "youtube": ""
+  },
+  "products": [
+    {
+      "id": "p1",
+      "name_en": "Structural Steel",
+      "name_ar": "الحديد الإنشائي",
+      "desc_en": "Beams, columns and sections for buildings and industrial projects.",
+      "desc_ar": "جسور وأعمدة ومقاطع للمباني والمشاريع الصناعية.",
+      "image": "/img/prd-structural.jpg"
+    },
+    {
+      "id": "p2",
+      "name_en": "Steel Sheets & Plates",
+      "name_ar": "ألواح وصفائح الحديد",
+      "desc_en": "Hot and cold rolled sheets and plates in a wide range of thicknesses.",
+      "desc_ar": "ألواح مدرفلة على الساخن والبارد بسماكات متعددة.",
+      "image": "/img/prd-sheets.jpg"
+    },
+    {
+      "id": "p3",
+      "name_en": "Pipes & Tubes",
+      "name_ar": "الأنابيب والمواسير",
+      "desc_en": "Round, square and rectangular hollow sections in many sizes.",
+      "desc_ar": "مقاطع مجوفة دائرية ومربعة ومستطيلة بمقاسات متعددة.",
+      "image": "/img/prd-pipes.jpg"
+    },
+    {
+      "id": "p4",
+      "name_en": "Angles",
+      "name_ar": "الزوايا",
+      "desc_en": "Equal and unequal angles for frames, supports and fabrication.",
+      "desc_ar": "زوايا متساوية وغير متساوية للإطارات والدعامات والتصنيع.",
+      "image": "/img/prd-angles.jpg"
+    },
+    {
+      "id": "p5",
+      "name_en": "Channels",
+      "name_ar": "المجاري (القنوات)",
+      "desc_en": "U and C channels for structural and framing work.",
+      "desc_ar": "قنوات بشكل U و C للأعمال الإنشائية والإطارات.",
+      "image": "/img/prd-channels.jpg"
+    },
+    {
+      "id": "p6",
+      "name_en": "Bars & Rods",
+      "name_ar": "القضبان والأسياخ",
+      "desc_en": "Reinforcement bars and round bars for construction.",
+      "desc_ar": "حديد تسليح وقضبان دائرية لأعمال البناء.",
+      "image": "/img/prd-bars.jpg"
+    }
+  ],
+  "galleryCategories": [
+    {
+      "id": "c-gates",
+      "name_en": "Gates",
+      "name_ar": "البوابات",
+      "icon": "gate"
+    },
+    {
+      "id": "c-tile",
+      "name_en": "Tile Roofs",
+      "name_ar": "أسقف قرميد",
+      "icon": "roof"
+    },
+    {
+      "id": "c-retract",
+      "name_en": "Retractable Roofs",
+      "name_ar": "أسقف متحركة",
+      "icon": "retractable"
+    },
+    {
+      "id": "c-doors",
+      "name_en": "Doors",
+      "name_ar": "أبواب",
+      "icon": "door"
+    },
+    {
+      "id": "c-hangars",
+      "name_en": "Hangars",
+      "name_ar": "هناغر",
+      "icon": "hangar"
+    },
+    {
+      "id": "c-cold",
+      "name_en": "Insulation & Cold Rooms",
+      "name_ar": "غرف عزل وتبريد",
+      "icon": "cold"
+    },
+    {
+      "id": "c-elev",
+      "name_en": "Panoramic Elevators",
+      "name_ar": "مصاعد بانورامية",
+      "icon": "elevator"
+    },
+    {
+      "id": "c-stairs",
+      "name_en": "Stairs",
+      "name_ar": "درج",
+      "icon": "stairs"
+    },
+    {
+      "id": "c-garden",
+      "name_en": "Gardens",
+      "name_ar": "قسم الحدائق",
+      "icon": "garden"
+    }
+  ],
+  "projects": [
+    {
+      "id": "j1",
+      "title_en": "Steel Hangar Structure",
+      "title_ar": "هيكل هنغر حديدي",
+      "categoryId": "c-hangars",
+      "location_en": "Qatar",
+      "location_ar": "قطر",
+      "image": "/img/prj-frame.jpg"
+    },
+    {
+      "id": "j2",
+      "title_en": "Insulated Cold Store",
+      "title_ar": "مستودع تبريد معزول",
+      "categoryId": "c-cold",
+      "location_en": "Qatar",
+      "location_ar": "قطر",
+      "image": "/img/prj-warehouse.jpg"
+    },
+    {
+      "id": "j3",
+      "title_en": "Steel Staircase & Railings",
+      "title_ar": "درج وحواجز حديدية",
+      "categoryId": "c-stairs",
+      "location_en": "Qatar",
+      "location_ar": "قطر",
+      "image": "/img/prj-staircase.jpg"
+    },
+    {
+      "id": "j4",
+      "title_en": "Steel Roof Structure",
+      "title_ar": "هيكل سقف حديدي",
+      "categoryId": "c-retract",
+      "location_en": "Qatar",
+      "location_ar": "قطر",
+      "image": "/img/prj-canopy.jpg"
+    },
+    {
+      "id": "j5",
+      "title_en": "Industrial Hangar Frame",
+      "title_ar": "هيكل هنغر صناعي",
+      "categoryId": "c-hangars",
+      "location_en": "Qatar",
+      "location_ar": "قطر",
+      "image": "/img/about-hero.jpg"
+    }
+  ],
+  "messages": []
+}

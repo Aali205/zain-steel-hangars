@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#0b0f15">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="/img/hero-laser.jpg">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v={{v}}">
+  <script>
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') localStorage.setItem('zs_lang', q); } catch (e) {}
+    try { if (localStorage.getItem('zs_lang') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; } } catch (e) {}
+  </script>
+</head>
+<body data-page="{{page}}">
+{{header}}
+<main id="main">
+{{content}}
+</main>
+{{footer}}
+<script>window.__SITE__ = {{siteJson}};</script>
+<script src="/js/i18n.js?v={{v}}"></script>
+<script src="/js/main.js?v={{v}}"></script>
+</body>
+</html>

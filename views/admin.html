@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Zain Steel</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Montserrat:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/css/admin.css?v=2">
+</head>
+<body>
+
+<!-- Login -->
+<section class="login" data-view="login" hidden>
+  <form class="login-card" data-login>
+    <img src="/img/logo-shield.png" alt="" width="70">
+    <h1><span class="b-zain">ZAIN</span> <span class="b-steel">STEEL</span></h1>
+    <p>Admin panel <span class="ar">· لوحة التحكم</span></p>
+    <label for="pw">Password <span class="ar">كلمة المرور</span></label>
+    <input id="pw" type="password" name="password" autocomplete="current-password" required>
+    <button class="abtn primary" type="submit">Log in <span class="ar">· دخول</span></button>
+    <div class="msg" data-login-msg></div>
+  </form>
+</section>
+
+<!-- App -->
+<div class="app" data-view="app" hidden>
+  <aside class="side">
+    <a href="/" class="side-brand" target="_blank" rel="noopener"><img src="/img/logo-shield.png" alt="" width="40"><span><b class="b-zain">ZAIN</b> <b class="b-steel">STEEL</b><small>Admin</small></span></a>
+    <nav class="side-nav">
+      <button data-tab="dashboard" class="active"><svg><use href="/img/icons.svg#layers"/></svg>Overview <span class="ar">نظرة عامة</span></button>
+      <button data-tab="products"><svg><use href="/img/icons.svg#trading"/></svg>Products <span class="ar">المنتجات</span></button>
+      <button data-tab="projects"><svg><use href="/img/icons.svg#gate"/></svg>Gallery projects <span class="ar">مشاريع المعرض</span></button>
+      <button data-tab="categories"><svg><use href="/img/icons.svg#steel"/></svg>Gallery sections <span class="ar">أقسام المعرض</span></button>
+      <button data-tab="messages"><svg><use href="/img/icons.svg#mail"/></svg>Requests <span class="ar">الطلبات</span><em class="badge" data-unread hidden></em></button>
+      <button data-tab="settings"><svg><use href="/img/icons.svg#gear"/></svg>Contact details <span class="ar">بيانات التواصل</span></button>
+    </nav>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener" class="abtn ghost sm">View website ↗</a>
+      <button class="abtn ghost sm" data-logout>Log out</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- dashboard -->
+    <section class="tab" data-panel="dashboard">
+      <header class="tab-head"><div><h1>Overview</h1><p class="ar-line">نظرة عامة على الموقع</p></div></header>
+      <div class="kpis" data-kpis></div>
+      <div class="quick">
+        <button class="quick-card" data-quick="projects"><svg><use href="/img/icons.svg#gate"/></svg><b>Add a project</b><span>Gates, roofs, doors… <span class="ar">إضافة مشروع</span></span></button>
+        <button class="quick-card" data-quick="products"><svg><use href="/img/icons.svg#trading"/></svg><b>Add a product</b><span>New steel product <span class="ar">إضافة منتج</span></span></button>
+        <button class="quick-card" data-quick="categories"><svg><use href="/img/icons.svg#steel"/></svg><b>Add a gallery section</b><span>New category <span class="ar">إضافة قسم</span></span></button>
+      </div>
+      <h2 class="sub-title">Latest requests <span class="ar">أحدث الطلبات</span></h2>
+      <div data-recent></div>
+    </section>
+
+    <!-- products -->
+    <section class="tab" data-panel="products" hidden>
+      <header class="tab-head"><div><h1>Products</h1><p class="ar-line">المنتجات</p></div><button class="abtn primary" data-new="products">+ Add product <span class="ar">إضافة منتج</span></button></header>
+      <div class="cards" data-list="products"></div>
+    </section>
+
+    <!-- projects -->
+    <section class="tab" data-panel="projects" hidden>
+      <header class="tab-head"><div><h1>Gallery projects</h1><p class="ar-line">مشاريع المعرض</p></div><button class="abtn primary" data-new="projects">+ Add project <span class="ar">إضافة مشروع</span></button></header>
+      <div class="filter-row" data-project-filter></div>
+      <div class="cards" data-list="projects"></div>
+    </section>
+
+    <!-- categories -->
+    <section class="tab" data-panel="categories" hidden>
+      <header class="tab-head"><div><h1>Gallery sections</h1><p class="ar-line">أقسام المعرض — مثل البوابات، الأسقف، الأبواب</p></div><button class="abtn primary" data-new="categories">+ Add section <span class="ar">إضافة قسم</span></button></header>
+      <div class="rows" data-list="categories"></div>
+    </section>
+
+    <!-- messages -->
+    <section class="tab" data-panel="messages" hidden>
+      <header class="tab-head"><div><h1>Requests</h1><p class="ar-line">طلبات عروض الأسعار والاستفسارات</p></div></header>
+      <div data-list="messages"></div>
+    </section>
+
+    <!-- settings -->
+    <section class="tab" data-panel="settings" hidden>
+      <header class="tab-head"><div><h1>Contact details</h1><p class="ar-line">بيانات التواصل التي تظهر في الموقع</p></div></header>
+      <form class="panel settings" data-settings>
+        <div class="grid2">
+          <label>Phone <span class="ar">الهاتف</span><input name="phone" dir="ltr"></label>
+          <label>WhatsApp number (with country code) <span class="ar">رقم واتساب</span><input name="whatsapp" dir="ltr" placeholder="97444447777"></label>
+          <label>Email <span class="ar">البريد الإلكتروني</span><input name="email" type="email" dir="ltr"></label>
+          <label>Map search text <span class="ar">موقع الخريطة</span><input name="mapQuery" dir="ltr"></label>
+          <label>Address (English)<input name="address_en"></label>
+          <label>العنوان (عربي)<input name="address_ar" dir="rtl"></label>
+          <label>Working hours (English)<input name="hours_en"></label>
+          <label>ساعات العمل (عربي)<input name="hours_ar" dir="rtl"></label>
+          <label>LinkedIn URL<input name="linkedin" dir="ltr"></label>
+          <label>Facebook URL<input name="facebook" dir="ltr"></label>
+          <label>Instagram URL<input name="instagram" dir="ltr"></label>
+          <label>YouTube URL<input name="youtube" dir="ltr"></label>
+        </div>
+        <button class="abtn primary" type="submit">Save <span class="ar">حفظ</span></button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Editor modal -->
+<div class="modal" data-modal hidden>
+  <form class="modal-card" data-editor>
+    <header><h2 data-editor-title>Edit</h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+    <div class="modal-body" data-editor-body></div>
+    <footer><div class="msg" data-editor-msg></div><button type="button" class="abtn ghost" data-close>Cancel <span class="ar">إلغاء</span></button><button type="submit" class="abtn primary">Save <span class="ar">حفظ</span></button></footer>
+  </form>
+</div>
+
+<div class="toast" data-toast></div>
+<script src="/js/admin.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!--meta title="Contact & Quotes | Zain Steel" description="Request a quote or contact Zain Steel in Doha, Qatar. Phone, email, WhatsApp and location."-->
+<section class="page-hero">
+  <div class="hero-bg"><img src="/img/contact-hero.jpg" alt="" fetchpriority="high" style="object-position:70% 20%"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow light" data-i18n="con.eyebrow">Get in touch</span>
+      <h1 class="hero-title display"><span class="t-steel" data-i18n="con.t1">Let's build the next</span> <span class="t-blue" data-i18n="con.t2">Together</span></h1>
+      <div class="hero-underline"></div>
+      <p class="hero-lead" data-i18n="con.lead">Your trusted partner for complete steel solutions. We're here to help with inquiries, quotes and custom requirements.</p>
+    </div>
+  </div>
+  <div class="hero-side" aria-hidden="true"><span class="side-words" data-i18n="con.side">People<br>solutions<br>lasting<br>partnerships</span></div>
+</section>
+
+<section class="section metal">
+  <div class="container">
+    <div class="contact-grid">
+      <aside class="panel info-card reveal">
+        <div class="card-head"><svg class="icon"><use href="/img/icons.svg#mail"/></svg><div><h2 data-i18n="con.infoTitle">Contact Information</h2><p data-i18n="con.infoSub">Reach out to our team</p></div></div>
+        <div class="info-list">
+          <div class="info-item"><svg class="icon"><use href="/img/icons.svg#phone"/></svg><div><h3 data-i18n="con.phone">Phone</h3><a class="val" href="tel:{{phoneHref}}" dir="ltr" data-set="phone">{{phone}}</a><div class="sub" data-set="hours">{{hours}}</div></div></div>
+          <div class="info-item"><svg class="icon"><use href="/img/icons.svg#mail"/></svg><div><h3 data-i18n="con.email">Email</h3><a class="val" href="mailto:{{email}}" data-set="email">{{email}}</a><div class="sub" data-i18n="con.emailSub">We respond within 24 hours</div></div></div>
+          <div class="info-item"><svg class="icon"><use href="/img/icons.svg#pin"/></svg><div><h3 data-i18n="con.location">Our Location</h3><div class="sub" style="color:var(--steel-900);font-weight:600" data-set="address">{{address}}</div><a class="val" style="font-size:13px" href="https://www.google.com/maps/search/?api=1&query={{mapQuery}}" target="_blank" rel="noopener" data-i18n="con.viewMap">View on map →</a></div></div>
+          <div class="info-item"><svg class="icon"><use href="/img/icons.svg#clock"/></svg><div><h3 data-i18n="con.hours">Business Hours</h3><div class="sub" data-set="hours">{{hours}}</div><div class="sub" data-i18n="con.closed">Friday &amp; Saturday — Closed</div></div></div>
+        </div>
+        <div class="wa-box">
+          <h3 style="font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase" data-i18n="con.waTitle">Chat on WhatsApp</h3>
+          <p class="sub" style="font-size:13.5px;color:var(--text-soft)" data-i18n="con.waText">Get quick support on WhatsApp.</p>
+          <a href="{{whatsappHref}}" target="_blank" rel="noopener" class="btn btn-wa btn-sm" data-wa><svg viewBox="0 0 24 24"><use href="/img/icons.svg#wa"/></svg><span data-i18n="con.chatNow">Chat Now</span></a>
+        </div>
+      </aside>
+
+      <div class="panel reveal" id="quote" style="--d:.08s; scroll-margin-top:100px">
+        <div class="card-head"><svg class="icon"><use href="/img/icons.svg#doc"/></svg><div><h2 data-i18n="con.quoteTitle">Request a Quote</h2><p data-i18n="con.quoteSub">Tell us about your requirements</p></div></div>
+        <form class="form-body" data-form="quote" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="q-name"><span data-i18n="f.name">Full Name</span> <span class="req">*</span></label><input id="q-name" name="name" required autocomplete="name" data-i18n-ph="f.namePh" placeholder="Enter your full name"></div>
+            <div class="field"><label for="q-company"><span data-i18n="f.company">Company Name</span></label><input id="q-company" name="company" autocomplete="organization" data-i18n-ph="f.companyPh" placeholder="Enter company name"></div>
+            <div class="field"><label for="q-email"><span data-i18n="f.email">Email Address</span> <span class="req">*</span></label><input id="q-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" dir="ltr"></div>
+            <div class="field"><label for="q-phone"><span data-i18n="f.phone">Phone Number</span> <span class="req">*</span></label><div class="phone-field"><span class="prefix">+974</span><input id="q-phone" name="phone" type="tel" required autocomplete="tel" dir="ltr" data-i18n-ph="f.phonePh" placeholder="Enter phone number"></div></div>
+            <div class="field"><label for="q-product"><span data-i18n="f.product">Product / Service</span></label><select id="q-product" name="product" data-product-select><option value="" data-i18n="f.productPh">Select a product or service</option></select></div>
+            <div class="field"><label for="q-grade"><span data-i18n="f.grade">Material Grade</span></label><input id="q-grade" name="grade" data-i18n-ph="f.gradePh" placeholder="e.g. S275, S355"></div>
+            <div class="field full"><label for="q-msg"><span data-i18n="f.req">Project Requirements</span> <span class="req">*</span></label><textarea id="q-msg" name="message" required data-i18n-ph="f.reqPh" placeholder="Tell us about your requirements (dimensions, quantity, application, etc.)"></textarea></div>
+            <div class="field full">
+              <span style="font-size:13px;font-weight:600" data-i18n="f.file">File Attachment (optional)</span>
+              <label class="dropzone" data-dropzone>
+                <svg class="icon"><use href="/img/icons.svg#upload"/></svg>
+                <span><strong data-i18n="f.choose">Choose a file</strong> <span data-i18n="f.drag">or drag and drop</span><small data-file-name>PDF, DWG, DXF, JPG, PNG (max 10 MB)</small></span>
+                <input type="file" name="attachment" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png">
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit"><svg viewBox="0 0 48 48" style="width:20px;height:20px"><use href="/img/icons.svg#send"/></svg><span data-i18n="f.submitQuote">Submit Quote Request</span></button>
+          <div class="form-status" role="status" data-status></div>
+        </form>
+      </div>
+
+      <div class="panel reveal" style="--d:.16s">
+        <div class="card-head"><svg class="icon"><use href="/img/icons.svg#chat"/></svg><div><h2 data-i18n="con.inqTitle">General Inquiry</h2><p data-i18n="con.inqSub">Have a question? We're here to help</p></div></div>
+        <form class="form-body" data-form="inquiry" novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field"><label for="i-name"><span data-i18n="f.name">Full Name</span> <span class="req">*</span></label><input id="i-name" name="name" required autocomplete="name" data-i18n-ph="f.namePh" placeholder="Enter your full name"></div>
+            <div class="field"><label for="i-email"><span data-i18n="f.email">Email Address</span> <span class="req">*</span></label><input id="i-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" dir="ltr"></div>
+            <div class="field"><label for="i-subject"><span data-i18n="f.subject">Subject</span></label>
+              <select id="i-subject" name="subject">
+                <option value="General question" data-i18n="f.s1">General question</option>
+                <option value="Products" data-i18n="f.s2">Products</option>
+                <option value="Services" data-i18n="f.s3">Services</option>
+                <option value="Partnership" data-i18n="f.s4">Partnership</option>
+                <option value="Careers" data-i18n="f.s5">Careers</option>
+              </select></div>
+            <div class="field"><label for="i-msg"><span data-i18n="f.message">Message</span> <span class="req">*</span></label><textarea id="i-msg" name="message" required data-i18n-ph="f.messagePh" placeholder="Type your message here…" style="min-height:170px"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit"><svg viewBox="0 0 48 48" style="width:20px;height:20px"><use href="/img/icons.svg#mail"/></svg><span data-i18n="f.send">Send Message</span></button>
+          <div class="form-status" role="status" data-status></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-help">
+      <div class="panel map-card reveal">
+        <iframe title="Zain Steel location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{mapQuery}}&z=13&output=embed"></iframe>
+      </div>
+      <div class="panel help-card reveal" style="--d:.08s">
+        <div style="display:flex;gap:14px;align-items:center"><svg class="icon" style="width:44px;height:44px;color:var(--blue-500)"><use href="/img/icons.svg#headset"/></svg><div><h2 class="section-title" style="font-size:22px;margin:0" data-i18n="con.helpTitle">Need help?</h2><p style="font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--steel-600)" data-i18n="con.helpSub">Our team is ready to assist you</p></div></div>
+        <div class="help-grid">
+          <div class="help-item"><svg class="icon"><use href="/img/icons.svg#chat"/></svg><div><h3 data-i18n="con.h1">Quick response</h3><p data-i18n="con.h1t">Within 24 hours</p></div></div>
+          <div class="help-item"><svg class="icon"><use href="/img/icons.svg#users"/></svg><div><h3 data-i18n="con.h2">Expert support</h3><p data-i18n="con.h2t">Technical guidance</p></div></div>
+          <div class="help-item"><svg class="icon"><use href="/img/icons.svg#gear"/></svg><div><h3 data-i18n="con.h3">Custom solutions</h3><p data-i18n="con.h3t">Tailored to your needs</p></div></div>
+          <div class="help-item"><svg class="icon"><use href="/img/icons.svg#shield"/></svg><div><h3 data-i18n="con.h4">Trusted partner</h3><p data-i18n="con.h4t">Since 1998</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
