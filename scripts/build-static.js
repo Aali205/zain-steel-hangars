@@ -53,7 +53,11 @@ async function main() {
   const server = spawn(process.execPath, [path.join(ROOT, 'server.js'), `--port=${PORT}`], { stdio: 'ignore' });
   try {
     await waitForServer();
-    fs.rmSync(DIST, { recursive: true, force: true });
+    // Clear the previous build but keep dist/.git, which publishes to the GitHub Pages repository.
+    fs.mkdirSync(DIST, { recursive: true });
+    for (const entry of fs.readdirSync(DIST)) {
+      if (entry !== '.git') fs.rmSync(path.join(DIST, entry), { recursive: true, force: true });
+    }
     fs.mkdirSync(path.join(DIST, 'api'), { recursive: true });
 
     copyDir(path.join(ROOT, 'public'), DIST);
