@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  var BASE = document.documentElement.getAttribute('data-base') || '';
+  var STATIC = document.documentElement.hasAttribute('data-static');
   var I18N = window.ZS_I18N;
   var SITE = window.__SITE__ || {};
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -12,13 +14,15 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function url(p) { return p && p.charAt(0) === '/' ? BASE + p : p; }
+  function api(name) { return STATIC ? BASE + '/api/' + name + '.json' : '/api/' + name; }
   function isAr() { return I18N.lang === 'ar'; }
   function pick(item, field) { return (isAr() && item[field + '_ar']) || item[field + '_en'] || ''; }
   function waLink(text) {
     var num = String(SITE.whatsapp || '').replace(/\D/g, '');
     return 'https://wa.me/' + num + (text ? '?text=' + encodeURIComponent(text) : '');
   }
-  var ARROW = '<svg viewBox="0 0 24 24"><use href="/img/icons.svg#arrow"/></svg>';
+  var ARROW = '<svg viewBox="0 0 24 24"><use href="' + BASE + '/img/icons.svg#arrow"/></svg>';
 
   /* ---------------- header & menu ---------------- */
   var header = $('[data-header]');
@@ -187,18 +191,18 @@
       var name = pick(p, 'name');
       var msg = I18N.t('prod.waMsg', 'Hello Zain Steel, I would like to ask about: ') + name;
       return '<article class="product-card panel reveal" style="--d:' + (i % 3) * 0.08 + 's">' +
-        '<div class="product-media"><img src="' + esc(p.image) + '" alt="' + esc(name) + '" loading="lazy"></div>' +
+        '<div class="product-media"><img src="' + esc(url(p.image)) + '" alt="' + esc(name) + '" loading="lazy"></div>' +
         '<div class="product-body"><h3>' + esc(name) + '</h3><p>' + esc(pick(p, 'desc')) + '</p>' +
         '<div class="product-actions">' +
-          '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '"><svg viewBox="0 0 24 24"><use href="/img/icons.svg#wa"/></svg><span>' + esc(I18N.t('prod.wa', 'WhatsApp')) + '</span></a>' +
-          '<a class="btn btn-primary" href="/contact?product=' + encodeURIComponent(p.name_en) + '#quote"><span>' + esc(I18N.t('prod.quote', 'Get a Quote')) + '</span></a>' +
+          '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '"><svg viewBox="0 0 24 24"><use href="' + BASE + '/img/icons.svg#wa"/></svg><span>' + esc(I18N.t('prod.wa', 'WhatsApp')) + '</span></a>' +
+          '<a class="btn btn-primary" href="' + BASE + '/contact?product=' + encodeURIComponent(p.name_en) + '#quote"><span>' + esc(I18N.t('prod.quote', 'Get a Quote')) + '</span></a>' +
         '</div></div></article>';
     }).join('');
     observeReveal(productGrid);
   }
 
   function loadProducts() {
-    return fetch('/api/products').then(function (r) { return r.json(); }).then(function (list) { products = list; return list; });
+    return fetch(api('products')).then(function (r) { return r.json(); }).then(function (list) { products = list; return list; });
   }
   if (productGrid) loadProducts().then(renderProducts).catch(function () { productGrid.innerHTML = ''; });
 
@@ -226,7 +230,7 @@
 
     var row = $('[data-cat-row]');
     row.innerHTML = gallery.categories.map(function (c) {
-      return '<button type="button" class="cat-tile" data-cat="' + esc(c.id) + '"><svg class="icon"><use href="/img/icons.svg#' + esc(c.icon || 'steel') + '"/></svg><span>' + esc(pick(c, 'name')) + '</span></button>';
+      return '<button type="button" class="cat-tile" data-cat="' + esc(c.id) + '"><svg class="icon"><use href="' + BASE + '/img/icons.svg#' + esc(c.icon || 'steel') + '"/></svg><span>' + esc(pick(c, 'name')) + '</span></button>';
     }).join('');
   }
 
@@ -239,9 +243,9 @@
     projectGrid.innerHTML = visible.map(function (p, i) {
       var title = pick(p, 'title');
       return '<button type="button" class="project-card" style="animation-delay:' + Math.min(i, 8) * 0.05 + 's" data-index="' + i + '">' +
-        '<img src="' + esc(p.image) + '" alt="' + esc(title) + '" loading="lazy">' +
+        '<img src="' + esc(url(p.image)) + '" alt="' + esc(title) + '" loading="lazy">' +
         '<span class="project-info"><span><span class="cat">' + esc(catName(p.categoryId)) + '</span><h3>' + esc(title) + '</h3>' +
-        (pick(p, 'location') ? '<span class="loc"><svg viewBox="0 0 48 48"><use href="/img/icons.svg#pin"/></svg>' + esc(pick(p, 'location')) + '</span>' : '') +
+        (pick(p, 'location') ? '<span class="loc"><svg viewBox="0 0 48 48"><use href="' + BASE + '/img/icons.svg#pin"/></svg>' + esc(pick(p, 'location')) + '</span>' : '') +
         '</span><span class="circle-arrow">' + ARROW + '</span></span></button>';
     }).join('');
   }
@@ -255,7 +259,7 @@
   }
 
   if (projectGrid) {
-    fetch('/api/gallery').then(function (r) { return r.json(); }).then(function (data) {
+    fetch(api('gallery')).then(function (r) { return r.json(); }).then(function (data) {
       gallery = data;
       var fromHash = location.hash.slice(1);
       if (gallery.categories.some(function (c) { return c.id === fromHash; })) activeCat = fromHash;
@@ -275,7 +279,7 @@
   function showLb(i) {
     lbIndex = (i + visible.length) % visible.length;
     var p = visible[lbIndex];
-    $('[data-lb-img]').src = p.image;
+    $('[data-lb-img]').src = url(p.image);
     $('[data-lb-img]').alt = pick(p, 'title');
     $('[data-lb-cat]').textContent = catName(p.categoryId);
     $('[data-lb-title]').textContent = pick(p, 'title');
@@ -349,6 +353,29 @@
       }
 
       var isQuote = form.dataset.form === 'quote';
+
+      // Static hosting (GitHub Pages) has no server: hand the message to WhatsApp or email instead.
+      if (STATIC) {
+        var data = Object.fromEntries(new FormData(form));
+        if (isQuote) {
+          var lines = ['Quote request — Zain Steel website', 'Name: ' + data.name];
+          if (data.company) lines.push('Company: ' + data.company);
+          lines.push('Email: ' + data.email, 'Phone: +974 ' + data.phone);
+          if (data.product) lines.push('Product / service: ' + data.product);
+          if (data.grade) lines.push('Material grade: ' + data.grade);
+          lines.push('', data.message);
+          window.open(waLink(lines.join('\n')), '_blank', 'noopener');
+        } else {
+          location.href = 'mailto:' + (SITE.email || '') + '?subject=' + encodeURIComponent(data.subject + ' — ' + data.name) +
+            '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + ' (' + data.email + ')');
+        }
+        status.textContent = isQuote
+          ? I18N.t('f.okStaticQuote', 'WhatsApp is opening with your request — just press send.')
+          : I18N.t('f.okStaticInq', 'Your email app is opening with your message — just press send.');
+        status.className = 'form-status ok';
+        return;
+      }
+
       var opts = { method: 'POST' };
       if (isQuote) {
         var fd = new FormData(form);

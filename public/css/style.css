@@ -751,3 +751,6 @@ body[data-page="home"] .wa-float { display: none; }
 /* keep numbers like "25+" reading left-to-right inside Arabic pages */
 .stat-num, .tl-year, .step-num { direction: ltr; unicode-bidi: isolate; }
 html[dir="rtl"] .stat-num, html[dir="rtl"] .tl-year, html[dir="rtl"] .step-num { text-align: right; }
+
+/* static hosting: files can't be uploaded without a server */
+html[data-static] .file-field { display: none; }
