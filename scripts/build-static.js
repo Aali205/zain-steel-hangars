@@ -18,7 +18,7 @@ const BASE = (process.argv[2] || '/zain-steel').replace(/\/$/, '');
 const PORT = 3199;
 const ORIGIN = `http://localhost:${PORT}`;
 
-const PAGES = { '/': 'index', '/about': 'about', '/products': 'products', '/services': 'services', '/quality': 'quality', '/gallery': 'gallery', '/contact': 'contact', '/__missing__': '404' };
+const PAGES = { '/': 'index', '/hangars': 'hangars', '/about': 'about', '/products': 'products', '/services': 'services', '/quality': 'quality', '/gallery': 'gallery', '/contact': 'contact', '/__missing__': '404' };
 const SKIP = new Set(['css/admin.css', 'js/admin.js']);
 
 function rewrite(html) {

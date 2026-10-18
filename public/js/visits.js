@@ -19,15 +19,6 @@
     if (v === 'b') return;
     var go = function (k) { fetch(E + k, { mode: 'cors', keepalive: true }).catch(function () {}); };
 
-    var last = 0;
-    document.addEventListener('zs:attempt', function () {
-      var now = Date.now();
-      if (now - last < 3000) return;
-      last = now;
-      go('f7d2d9ab');
-      if (v === 'a') go('4450d575');
-    });
-
     if (sessionStorage.getItem('zs_c')) return;
     sessionStorage.setItem('zs_c', '1');
     go('677782ae');

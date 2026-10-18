@@ -244,8 +244,8 @@
           '<label>Gallery section <span class="ar">القسم</span><select name="categoryId" required><option value="">Choose… · اختر</option>' + opts + '</select></label><span></span>' +
           field('title_en', 'Title (English)', x.title_en, 'input', true) +
           field('title_ar', 'العنوان (عربي)', x.title_ar, 'input', true, 'rtl') +
-          field('location_en', 'Location (English)', x.location_en || (x.id ? '' : 'Qatar'), 'input') +
-          field('location_ar', 'الموقع (عربي)', x.location_ar || (x.id ? '' : 'قطر'), 'input', false, 'rtl') +
+          field('location_en', 'Location (English)', x.location_en || (x.id ? '' : 'Syria'), 'input') +
+          field('location_ar', 'الموقع (عربي)', x.location_ar || (x.id ? '' : 'سوريا'), 'input', false, 'rtl') +
           '</div>' + photo(x.image);
       }
     },

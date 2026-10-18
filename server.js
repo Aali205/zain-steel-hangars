@@ -149,12 +149,18 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '200kb' }));
 app.use('/uploads/images', express.static(IMG_DIR, { maxAge: '30d' }));
-app.use(express.static(path.join(ROOT, 'public'), { maxAge: '1h', index: false }));
+app.use(express.static(path.join(ROOT, 'public'), {
+  maxAge: '1h',
+  index: false,
+  // icons.svg is referenced without a version stamp, so make browsers revalidate it (cheap 304 when unchanged).
+  setHeaders: (res, filePath) => { if (filePath.endsWith('icons.svg')) res.setHeader('Cache-Control', 'no-cache'); },
+}));
 
 /* ---------------- pages ---------------- */
 
 const PAGES = {
   '/': 'home',
+  '/hangars': 'hangars',
   '/about': 'about',
   '/products': 'products',
   '/services': 'services',
@@ -190,7 +196,10 @@ function render(page) {
     .replace('{{page}}', page)
     .replace(`data-nav="${page}"`, `data-nav="${page}" aria-current="page"`)
     .replace('{{siteJson}}', () => JSON.stringify(publicSettings()).replace(/</g, '\\u003c'));
-  return html.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? escapeHtml(tokens[k]) : m));
+  return html
+    .replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? escapeHtml(tokens[k]) : m))
+    // Stamp the icon sprite like the CSS/JS so browsers can't keep serving a stale copy after an update.
+    .replace(/\/img\/icons\.svg(?=#)/g, `/img/icons.svg?v=${ASSET_VERSION}`);
 }
 
 function publicSettings() {

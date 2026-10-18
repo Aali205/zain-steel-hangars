@@ -14,21 +14,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="/css/style.css?v={{v}}">
+  <link rel="preload" as="image" href="/img/intro-frame.png?v={{v}}">
+  <link rel="preload" as="image" href="/img/intro-z.png?v={{v}}">
+  <link rel="preload" as="image" href="/img/intro-s.png?v={{v}}">
   <script>
     try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'ar' || q === 'en') localStorage.setItem('zs_lang', q); } catch (e) {}
     try { if (localStorage.getItem('zs_lang') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; } } catch (e) {}
+    try { var nav = performance.getEntriesByType('navigation')[0]; if ((!sessionStorage.getItem('zs_intro') || (nav && nav.type === 'reload')) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on'); } catch (e) {}
   </script>
 </head>
 <body data-page="{{page}}">
+<div class="intro" data-intro dir="ltr" aria-hidden="true">
+  <div class="intro-stage">
+    <div class="intro-logo">
+      <svg class="intro-svg" viewBox="0 0 603 681">
+        <image class="ip ip-frame" href="/img/intro-frame.png?v={{v}}" width="603" height="681"/>
+        <image class="ip ip-z" href="/img/intro-z.png?v={{v}}" x="42" y="52" width="398" height="501"/>
+        <image class="ip ip-s" href="/img/intro-s.png?v={{v}}" x="177" y="96" width="387" height="526"/>
+        <image class="ip-full" href="/img/logo-shield.png?v={{v}}" width="603" height="681"/>
+      </svg>
+      <span class="intro-shine"></span>
+      <span class="intro-weld">
+        <i style="--a:-20deg"></i><i style="--a:15deg"></i><i style="--a:50deg"></i><i style="--a:95deg"></i><i style="--a:140deg"></i>
+        <i style="--a:175deg"></i><i style="--a:210deg"></i><i style="--a:250deg"></i><i style="--a:290deg"></i><i style="--a:325deg"></i>
+      </span>
+    </div>
+    <div class="intro-word"><img src="/img/logo-word.png?v={{v}}" alt="" width="930" height="110"><span class="intro-shine"></span></div>
+    <div class="intro-rule">
+      <span class="ir-line ir-l"></span>
+      <svg class="ir-star" viewBox="-10 -10 20 20"><path d="M0-10L.73-1.76L3.96-3.96L1.76-.73L9 0L1.76.73L3.96 3.96L.73 1.76L0 10L-.73 1.76L-3.96 3.96L-1.76.73L-9 0L-1.76-.73L-3.96-3.96L-.73-1.76Z"/></svg>
+      <span class="ir-line ir-r"></span>
+    </div>
+  </div>
+</div>
 {{header}}
 <main id="main">
 {{content}}
 </main>
 {{footer}}
 <script>window.__SITE__ = {{siteJson}};</script>
-<script src="/js/protect.js?v={{v}}"></script>
+<script src="/js/intro.js?v={{v}}"></script>
 <script src="/js/i18n.js?v={{v}}"></script>
 <script src="/js/main.js?v={{v}}"></script>
+<script src="/js/hangar-build.js?v={{v}}"></script>
 <script src="/js/visits.js?v={{v}}"></script>
 </body>
 </html>

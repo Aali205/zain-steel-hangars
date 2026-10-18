@@ -22,6 +22,12 @@
     var num = String(SITE.whatsapp || '').replace(/\D/g, '');
     return 'https://wa.me/' + num + (text ? '?text=' + encodeURIComponent(text) : '');
   }
+  // Syrian numbers are typed as 09xx…; the trunk 0 drops after the +963 country code.
+  function withCountryCode(phone) {
+    phone = String(phone || '').trim();
+    if (!phone || phone.charAt(0) === '+') return phone;
+    return '+963 ' + phone.replace(/^0+/, '');
+  }
   var ARROW = '<svg viewBox="0 0 24 24"><use href="' + BASE + '/img/icons.svg#arrow"/></svg>';
 
   /* ---------------- header & menu ---------------- */
@@ -52,6 +58,16 @@
     var url = SITE[a.dataset.social];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.remove();
   });
+
+  /* ---------------- WhatsApp links with a ready-made message ---------------- */
+  function setWaMessages() {
+    $$('[data-wa-msg]').forEach(function (a) { a.href = waLink(I18N.t(a.dataset.waMsg, a.dataset.waMsgEn || '')); });
+  }
+  $$('[data-wa-msg]').forEach(function (a) {
+    a.dataset.waMsgEn = 'Hello Zain Steel, I would like to ask about building a hangar.\nUse: \nApprox. area (m²): \nLocation: ';
+  });
+  setWaMessages();
+  document.addEventListener('langchange', setWaMessages);
 
   /* ---------------- reveal on scroll ---------------- */
   var revealObserver = 'IntersectionObserver' in window && !reduceMotion
@@ -189,14 +205,10 @@
     }
     productGrid.innerHTML = products.map(function (p, i) {
       var name = pick(p, 'name');
-      var msg = I18N.t('prod.waMsg', 'Hello Zain Steel, I would like to ask about: ') + name;
       return '<article class="product-card panel reveal" style="--d:' + (i % 3) * 0.08 + 's">' +
         '<div class="product-media"><img src="' + esc(url(p.image)) + '" alt="' + esc(name) + '" loading="lazy"></div>' +
         '<div class="product-body"><h3>' + esc(name) + '</h3><p>' + esc(pick(p, 'desc')) + '</p>' +
-        '<div class="product-actions">' +
-          '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(waLink(msg)) + '"><svg viewBox="0 0 24 24"><use href="' + BASE + '/img/icons.svg#wa"/></svg><span>' + esc(I18N.t('prod.wa', 'WhatsApp')) + '</span></a>' +
-          '<a class="btn btn-primary" href="' + BASE + '/contact?product=' + encodeURIComponent(p.name_en) + '#quote"><span>' + esc(I18N.t('prod.quote', 'Get a Quote')) + '</span></a>' +
-        '</div></div></article>';
+        '</div></article>';
     }).join('');
     observeReveal(productGrid);
   }
@@ -274,6 +286,33 @@
     });
   }
 
+  /* hangar projects (hangars page): the gallery's hangar section, linking back to it */
+  var hangarGrid = $('[data-hangar-projects]');
+  var hangarProjects = null;
+  function renderHangarProjects() {
+    var cat = hangarGrid.dataset.hangarProjects;
+    var list = hangarProjects.filter(function (p) { return p.categoryId === cat; });
+    if (!list.length) {
+      hangarGrid.innerHTML = '<div class="empty-state">' + esc(I18N.t('hg.prjEmpty', 'Photos of our hangar projects will be added soon.')) + '</div>';
+      return;
+    }
+    hangarGrid.innerHTML = list.map(function (p, i) {
+      var title = pick(p, 'title');
+      return '<a class="project-card" style="animation-delay:' + Math.min(i, 8) * 0.05 + 's" href="' + BASE + '/gallery#' + esc(cat) + '">' +
+        '<img src="' + esc(url(p.image)) + '" alt="' + esc(title) + '" loading="lazy">' +
+        '<span class="project-info"><span><h3>' + esc(title) + '</h3>' +
+        (pick(p, 'location') ? '<span class="loc"><svg viewBox="0 0 48 48"><use href="' + BASE + '/img/icons.svg#pin"/></svg>' + esc(pick(p, 'location')) + '</span>' : '') +
+        '</span><span class="circle-arrow">' + ARROW + '</span></span></a>';
+    }).join('');
+  }
+  if (hangarGrid) {
+    fetch(api('gallery')).then(function (r) { return r.json(); }).then(function (data) {
+      hangarProjects = data.projects;
+      renderHangarProjects();
+    }).catch(function () { hangarGrid.innerHTML = ''; });
+    document.addEventListener('langchange', function () { if (hangarProjects) renderHangarProjects(); });
+  }
+
   /* lightbox */
   var lb = $('[data-lightbox]'), lbIndex = 0, lastFocus = null;
   function showLb(i) {
@@ -312,7 +351,10 @@
   function fillProductSelect() {
     if (!productSelect || !products) return;
     var current = productSelect.value || requestedProduct || '';
-    var services = [['Laser Cutting', 'svc.laser'], ['Bending', 'svc.bending'], ['Steel Trading', 'svc.trading'], ['Fabrication', 'svc.fabrication']];
+    var services = [
+      ['Metal Structures', 'svc.structures'], ['Cold Rooms & Insulation', 'svc.cold'], ['Renewable Energy', 'svc.solar'],
+      ['Laser Cutting', 'svc.laser'], ['Smart Systems & Metal Decor', 'svc.smart'], ['Prefab Buildings', 'svc.prefab']
+    ];
     var first = productSelect.options[0].outerHTML;
     productSelect.innerHTML = first +
       '<optgroup label="' + esc(I18N.t('nav.products', 'Products')) + '">' +
@@ -360,7 +402,7 @@
         if (isQuote) {
           var lines = ['Quote request — Zain Steel website', 'Name: ' + data.name];
           if (data.company) lines.push('Company: ' + data.company);
-          lines.push('Email: ' + data.email, 'Phone: +974 ' + data.phone);
+          lines.push('Email: ' + data.email, 'Phone: ' + withCountryCode(data.phone));
           if (data.product) lines.push('Product / service: ' + data.product);
           if (data.grade) lines.push('Material grade: ' + data.grade);
           lines.push('', data.message);
@@ -379,8 +421,7 @@
       var opts = { method: 'POST' };
       if (isQuote) {
         var fd = new FormData(form);
-        var phone = String(fd.get('phone') || '').trim();
-        if (phone && phone.charAt(0) !== '+') fd.set('phone', '+974 ' + phone);
+        fd.set('phone', withCountryCode(fd.get('phone')));
         opts.body = fd;
       } else {
         opts.headers = { 'Content-Type': 'application/json' };

@@ -35,6 +35,14 @@
   <symbol id="elevator" viewBox="0 0 48 48"><path d="M9 4h30v40H9z"/><path d="M17 20l7-8 7 8zM17 28l7 8 7-8z" fill="currentColor"/></symbol>
   <symbol id="stairs" viewBox="0 0 48 48"><path d="M4 44h10V34h10V24h10V14h10V4"/><path d="M4 44V36M14 34V26M24 24V16M34 14V6"/></symbol>
   <symbol id="garden" viewBox="0 0 48 48"><path d="M24 44V22"/><path d="M24 28c-10 0-15-6-15-14 8 0 15 5 15 14zM24 22c0-9 6-15 15-15 0 9-6 15-15 15z"/><path d="M8 44h32"/></symbol>
+  <symbol id="solar" viewBox="0 0 48 48"><circle cx="37" cy="10" r="5"/><path d="M37 1v2.5M37 16.5V19M28 10h2.5M43.5 10H46M30.6 3.6l1.8 1.8M41.6 14.6l1.8 1.8M30.6 16.4l1.8-1.8M41.6 5.4l1.8-1.8"/><path d="M3 34l8-13h24l-8 13z"/><path d="M7 27.5h24M16 21l-6 13M25 21l-6 13"/><path d="M17 34v7M10 44h14"/></symbol>
+  <symbol id="house" viewBox="0 0 48 48"><path d="M3 22L24 5l21 17"/><path d="M9 17v27h30V17"/><path d="M20 44V31h8v13M13 23h6v5h-6zM29 23h6v5h-6z"/></symbol>
+  <symbol id="factory" viewBox="0 0 48 48"><path d="M4 44V22l10 6v-6l10 6v-6l10 6V8h8v36z"/><path d="M4 44h40M10 36h4M18 36h4M26 36h4"/></symbol>
+  <symbol id="boxes" viewBox="0 0 48 48"><path d="M4 44V26h18v18zM26 44V26h18v18zM15 26V8h18v18"/><path d="M11 26v6h4v-6M33 26v6h4v-6M22 8v6h4V8"/></symbol>
+  <symbol id="barn" viewBox="0 0 48 48"><path d="M4 20L24 6l20 14v24H4z"/><path d="M16 44V28h16v16M16 28l16 16M32 28L16 44M20 16h8"/></symbol>
+  <symbol id="plane" viewBox="0 0 48 48"><path d="M24 4c2 0 3 2 3 5v10l15 9v4l-15-4v9l5 4v3l-8-2-8 2v-3l5-4v-9L6 32v-4l15-9V9c0-3 1-5 3-5z"/></symbol>
+  <symbol id="stadium" viewBox="0 0 48 48"><path d="M4 22c6-9 14-13 20-13s14 4 20 13"/><path d="M8 20v24M40 20v24M4 44h40"/><path d="M16 44v-8a8 8 0 0 1 16 0v8"/></symbol>
+  <symbol id="tent" viewBox="0 0 48 48"><path d="M24 6L4 42h40z"/><path d="M24 6v36M24 42l-8-14M24 42l8-14M2 42h44"/></symbol>
   <symbol id="steel" viewBox="0 0 48 48"><path d="M6 8h36M6 40h36M24 8v32M14 8v4M34 8v4M14 40v-4M34 40v-4"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>

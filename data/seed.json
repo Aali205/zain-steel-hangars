@@ -3,11 +3,11 @@
     "phone": "+974 4444 7777",
     "whatsapp": "97444447777",
     "email": "sales@zainsteel.com",
-    "address_en": "Industrial Area, Street 45, Doha, Qatar",
-    "address_ar": "المنطقة الصناعية، شارع 45، الدوحة، قطر",
+    "address_en": "Syria",
+    "address_ar": "سوريا",
     "hours_en": "Sunday – Thursday, 8:00 AM – 5:00 PM",
     "hours_ar": "الأحد – الخميس، 8:00 صباحاً – 5:00 مساءً",
-    "mapQuery": "Industrial Area, Doha, Qatar",
+    "mapQuery": "Syria",
     "linkedin": "",
     "facebook": "",
     "instagram": "",
@@ -125,8 +125,8 @@
       "title_en": "Steel Hangar Structure",
       "title_ar": "هيكل هنغر حديدي",
       "categoryId": "c-hangars",
-      "location_en": "Qatar",
-      "location_ar": "قطر",
+      "location_en": "Syria",
+      "location_ar": "سوريا",
       "image": "/img/prj-frame.jpg"
     },
     {
@@ -134,8 +134,8 @@
       "title_en": "Insulated Cold Store",
       "title_ar": "مستودع تبريد معزول",
       "categoryId": "c-cold",
-      "location_en": "Qatar",
-      "location_ar": "قطر",
+      "location_en": "Syria",
+      "location_ar": "سوريا",
       "image": "/img/prj-warehouse.jpg"
     },
     {
@@ -143,8 +143,8 @@
       "title_en": "Steel Staircase & Railings",
       "title_ar": "درج وحواجز حديدية",
       "categoryId": "c-stairs",
-      "location_en": "Qatar",
-      "location_ar": "قطر",
+      "location_en": "Syria",
+      "location_ar": "سوريا",
       "image": "/img/prj-staircase.jpg"
     },
     {
@@ -152,8 +152,8 @@
       "title_en": "Steel Roof Structure",
       "title_ar": "هيكل سقف حديدي",
       "categoryId": "c-retract",
-      "location_en": "Qatar",
-      "location_ar": "قطر",
+      "location_en": "Syria",
+      "location_ar": "سوريا",
       "image": "/img/prj-canopy.jpg"
     },
     {
@@ -161,8 +161,8 @@
       "title_en": "Industrial Hangar Frame",
       "title_ar": "هيكل هنغر صناعي",
       "categoryId": "c-hangars",
-      "location_en": "Qatar",
-      "location_ar": "قطر",
+      "location_en": "Syria",
+      "location_ar": "سوريا",
       "image": "/img/about-hero.jpg"
     }
   ],
