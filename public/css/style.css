@@ -922,13 +922,13 @@ html.intro-on { overflow: hidden; }
   position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.1) 44%, rgba(255,255,255,.9) 50%, rgba(170,200,255,.25) 56%, transparent 62%) no-repeat;
   background-size: 300% 100%; background-position: 130% 0;
-  -webkit-mask: url(/img/logo-shield.png) center / 100% 100% no-repeat;
-          mask: url(/img/logo-shield.png) center / 100% 100% no-repeat;
+  -webkit-mask: url(../img/logo-shield.png) center / 100% 100% no-repeat;
+          mask: url(../img/logo-shield.png) center / 100% 100% no-repeat;
   mix-blend-mode: screen;
   animation: intro-shine 1.1s 2.05s ease-in-out forwards;
 }
 .intro-word .intro-shine {
-  -webkit-mask-image: url(/img/logo-word.png); mask-image: url(/img/logo-word.png);
+  -webkit-mask-image: url(../img/logo-word.png); mask-image: url(../img/logo-word.png);
   animation-delay: 3s;
 }
 
